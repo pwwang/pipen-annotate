@@ -334,7 +334,7 @@ name = "exceptiongroup"
 version = "1.3.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "typing-extensions", marker = "python_full_version < '3.13'" },
+    { name = "typing-extensions", marker = "python_full_version < '3.11'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/50/79/66800aadf48771f6b62f7eb014e352e5d06856655206165d775e675a02c9/exceptiongroup-1.3.1.tar.gz", hash = "sha256:8b412432c6055b0b7d14c310000ae93352ed6754f70fa8f7c34141f91c4e3219", size = 30371, upload-time = "2025-11-21T23:01:54.787Z" }
 wheels = [
@@ -1009,7 +1009,7 @@ wheels = [
 
 [[package]]
 name = "pipen"
-version = "1.2.0a4"
+version = "1.3.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "argx" },
@@ -1022,9 +1022,9 @@ dependencies = [
     { name = "varname" },
     { name = "xqute" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e5/9f/ad1a0491bdb0fee4d3a9d56895879f403c81557757f8b94baaee81b7aec6/pipen-1.2.0a4.tar.gz", hash = "sha256:b9a89c1ff19ca81ea90fb0f082eba0b66beaadf5a6d6365380a198fdeb4dcd24", size = 732625, upload-time = "2026-08-05T19:30:45.79Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ae/99/c0a9c761a5f409e987a57180a3876aa91eabf0e512c4f132beaff42b0a06/pipen-1.3.0.tar.gz", hash = "sha256:d02a877c9496f7b9af911d9af6ddc208ca5d67ea57326b3a3a75bd8659f392f6", size = 863562, upload-time = "2026-12-04T18:37:14.543Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/8b/9b29ca32a1191500c04fe71a78458222b7db68ddfbaa0bfe0b7cb250377e/pipen-1.2.0a4-py3-none-any.whl", hash = "sha256:f39b067908ff9aa75863450c4b38cdffba63287f3dad660405a2480b1a451593", size = 58776, upload-time = "2026-08-05T19:30:47.129Z" },
+    { url = "https://files.pythonhosted.org/packages/3a/e7/efaf5c55ac7cf1607e208cd3e4205549ef59b616b4f7e5332f3faf3e28c0/pipen-1.3.0-py3-none-any.whl", hash = "sha256:fba77d76117d69be0717630a8151b5cc2fe8da57f90f4290f3779fc82144f85a", size = 58721, upload-time = "2026-12-04T18:37:13.283Z" },
 ]
 
 [[package]]

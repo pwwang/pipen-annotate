@@ -1,7 +1,7 @@
 from .annotate import annotate
 from .sections import Section
 
-__version__ = "1.0.6"
+__version__ = "1.0.7"
 
 # backward compatibility
 version = __version__
