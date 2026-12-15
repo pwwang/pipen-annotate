@@ -1,0 +1,313 @@
+{
+ "repo": "pipen-annotate",
+ "tests": [
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_output_template_blocks_all_restored",
+   "invariant": "Restoring template blocks in each comma-separated output item preserves every template block in the parsed default value.",
+   "primary_fix": "87b7fb2811a33ef1e8223ed9e1189fbca99e6f9c",
+   "fix_commits": [
+    "87b7fb2811a33ef1e8223ed9e1189fbca99e6f9c"
+   ],
+   "pre_fix_commit": "e84e1cee81ba9e8f2f7f3398d652fca0d0a78f4d",
+   "demonstrated": "confirmed: FAILED at pre-fix e84e1cee81"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_empty_string_default_markdown",
+   "invariant": "Rendering an item with an empty-string default distinguishes it from None using an explicit \"\" default literal, never empty backticks.",
+   "primary_fix": "4ca2fa6d85386a24f959dd0626c0ee2670636d91",
+   "fix_commits": [
+    "4ca2fa6d85386a24f959dd0626c0ee2670636d91"
+   ],
+   "pre_fix_commit": "87241c067b30fdce4efe7eca8a891a8e5ce1b9bc",
+   "demonstrated": "confirmed: FAILED at pre-fix 87241c067b"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_text_parsed_to_markdown_accepts_show_hidden",
+   "invariant": "TextParsed.to_markdown accepts the show_hidden flag like other parsed objects and produces identical markdown regardless of its value.",
+   "primary_fix": "b157ce7d3c99653bc3debff11d90f15fb66bcda4",
+   "fix_commits": [
+    "b157ce7d3c99653bc3debff11d90f15fb66bcda4"
+   ],
+   "pre_fix_commit": "01f5aa51eddee128087cbbdbbdadf61d895f9bb3",
+   "demonstrated": "confirmed: FAILED at pre-fix 01f5aa51ed"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_item_terms_markdown_indent",
+   "invariant": "Nested ItemTerms rendered to markdown indent each child level by exactly one FORMAT_INDENT and non-root levels render identically regardless of stored level metadata.",
+   "primary_fix": "22772edee7d0e3b144c78e5a8d2e540fefff85d1",
+   "fix_commits": [
+    "22772edee7d0e3b144c78e5a8d2e540fefff85d1",
+    "2220079f20d2f722ab92821f96fd84898f330779"
+   ],
+   "pre_fix_commit": "5304cf320a0bd25b5ba699ebda01e4cce8beb5e7",
+   "demonstrated": "confirmed: FAILED at pre-fix 5304cf320a"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_update_annotation_preserves_container_and_section_types",
+   "invariant": "_update_annotation returns the other annotation unchanged when base is None and preserves the container class of other while merging, and annotate keeps concrete parsed section classes.",
+   "primary_fix": "10a6f65e6969789a23f358fdba97ca0edf6311d1",
+   "fix_commits": [
+    "10a6f65e6969789a23f358fdba97ca0edf6311d1"
+   ],
+   "pre_fix_commit": "67609fb91b65934861c16f0fcd4b229c42aa2153",
+   "demonstrated": "confirmed: FAILED at pre-fix 67609fb91b"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_term_merge_preserves_base_nested_info",
+   "invariant": "Merging parsed item terms never silently loses base nested subterm attributes or help when keys collide during annotation update.",
+   "primary_fix": "328e18b3a3f6ad2a1a7c9ecbd3a41774d35f6571",
+   "fix_commits": [
+    "328e18b3a3f6ad2a1a7c9ecbd3a41774d35f6571"
+   ],
+   "pre_fix_commit": "aa352618c38d5e4277932688a199d9d68dcca5ef",
+   "demonstrated": "confirmed: ERRORED at pre-fix aa352618c3"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_update_annotation_unregistered_sections",
+   "invariant": "Updating annotations with unregistered/custom section names replaces their values without raising KeyError.",
+   "primary_fix": "b68f69b23fc47ff0d0858cf77d33fc2a238fdaf2",
+   "fix_commits": [
+    "b68f69b23fc47ff0d0858cf77d33fc2a238fdaf2"
+   ],
+   "pre_fix_commit": "111183afee9bc27c77ac8009ab98b4f5908604e5",
+   "demonstrated": "confirmed: ERRORED at pre-fix 111183afee"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_bare_item_without_help_consumed",
+   "invariant": "Bare item lines ending with ':' and no help (including attribute-bearing ones) inside a section are consumed and parsed rather than silently dropped.",
+   "primary_fix": "898eb4b6fd22245151272562e6edf39348704331",
+   "fix_commits": [
+    "898eb4b6fd22245151272562e6edf39348704331"
+   ],
+   "pre_fix_commit": "44b0dade7c31d82a82a7c832d35e84fa6d95022c",
+   "demonstrated": "confirmed: ERRORED at pre-fix 44b0dade7c"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_input_actions_depend_on_type",
+   "invariant": "SectionInput sets action to append only for files/dirs input types and extend for all other types, with nargs '+'.",
+   "primary_fix": "167f1018439002a5458e1a8188f439f1da7677de",
+   "fix_commits": [
+    "167f1018439002a5458e1a8188f439f1da7677de"
+   ],
+   "pre_fix_commit": "88bb2a8ded5cd5c5c563565591b83e3f38de9451",
+   "demonstrated": "confirmed: ERRORED at pre-fix 88bb2a8ded"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_summary_multiline_short",
+   "invariant": "SectionSummary.parse joins all dedented lines before the first blank line into the short summary and keeps subsequent lines as long, independent of indentation style.",
+   "primary_fix": "63a8ff7fab2303da788920bd8842919592480317",
+   "fix_commits": [
+    "63a8ff7fab2303da788920bd8842919592480317"
+   ],
+   "pre_fix_commit": "ee71aad9e584451a1b7c5f01903f7ac90de8b39c",
+   "demonstrated": "confirmed: ERRORED at pre-fix ee71aad9e5"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_items_section_registered",
+   "invariant": "The built-in Items section is registered under the correctly spelled name and parses item entries as ItemTerms.",
+   "primary_fix": "981c089c24392861486a07fcad6185f85212f546",
+   "fix_commits": [
+    "981c089c24392861486a07fcad6185f85212f546"
+   ],
+   "pre_fix_commit": "2619ed3c4fe14cb634546d9e8c5bd9200dab91e5",
+   "demonstrated": "confirmed: ERRORED at pre-fix 2619ed3c4f"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_item_without_help_parses_with_empty_help",
+   "invariant": "Item lines with no help after the colon parse with an empty help string and any attributes intact instead of crashing.",
+   "primary_fix": "4f7549f802a7b357a0dba8ec6f5b1e7bd527d5ed",
+   "fix_commits": [
+    "4f7549f802a7b357a0dba8ec6f5b1e7bd527d5ed"
+   ],
+   "pre_fix_commit": "af77650eb25a916c129aa6952fdcb741dfd735a4",
+   "demonstrated": "confirmed: ERRORED at pre-fix af77650eb2"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_output_falsy_returns_empty",
+   "invariant": "SectionOutput with a falsy output declaration parses to an empty ItemTerms named after the section regardless of consumed lines.",
+   "primary_fix": "9ae269e92e469a46c761d7718d82f21277860894",
+   "fix_commits": [
+    "9ae269e92e469a46c761d7718d82f21277860894"
+   ],
+   "pre_fix_commit": "91bf74b06df0c24aff984a0ce0a22544a51e247d",
+   "demonstrated": "confirmed: ERRORED at pre-fix 91bf74b06d"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_envs_none_equivalent_to_empty",
+   "invariant": "SectionEnvs treats a None envs mapping exactly like an empty mapping and leaves parsed items without defaults.",
+   "primary_fix": "05a638a7e9db40c5c9ee5e7a4cc2bb68063b7bd4",
+   "fix_commits": [
+    "05a638a7e9db40c5c9ee5e7a4cc2bb68063b7bd4"
+   ],
+   "pre_fix_commit": "f45d92520f592811ef40a9e5ad8b34751a9a4bfc",
+   "demonstrated": "confirmed: ERRORED at pre-fix f45d92520f"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_single_line_docstring_summary",
+   "invariant": "A single-line docstring without newlines produces a Summary with the stripped text as short and an empty long.",
+   "primary_fix": "9e95eeb6743624959d11977683744da0408d66ce",
+   "fix_commits": [
+    "9e95eeb6743624959d11977683744da0408d66ce"
+   ],
+   "pre_fix_commit": "b2928bac5d8d8816e47de71d675fd5ab9a3b8eb6",
+   "demonstrated": "confirmed: ERRORED at pre-fix b2928bac5d"
+  }
+ ],
+ "commits": [
+  {
+   "sha": "87b7fb2811a33ef1e8223ed9e1189fbca99e6f9c",
+   "date": "2026-04-20",
+   "subject": "fix: correct output replacement logic in SectionOutput class",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_output_template_blocks_all_restored"
+  },
+  {
+   "sha": "b77843b926581b5efed23b1b74ed79ef9cdb0ae0",
+   "date": "2023-10-21",
+   "subject": "Fix test",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "tests only"
+  },
+  {
+   "sha": "4ca2fa6d85386a24f959dd0626c0ee2670636d91",
+   "date": "2023-10-21",
+   "subject": "Fix when default value is an empty string in `.to_markdown()`",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_empty_string_default_markdown"
+  },
+  {
+   "sha": "b157ce7d3c99653bc3debff11d90f15fb66bcda4",
+   "date": "2023-10-21",
+   "subject": "Fix missing argument for `TextParsed.to_markdown()`",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_text_parsed_to_markdown_accepts_show_hidden"
+  },
+  {
+   "sha": "22772edee7d0e3b144c78e5a8d2e540fefff85d1",
+   "date": "2023-10-21",
+   "subject": "Fix indent for sub-items in `.to_markdown()`",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_item_terms_markdown_indent"
+  },
+  {
+   "sha": "2220079f20d2f722ab92821f96fd84898f330779",
+   "date": "2023-10-21",
+   "subject": "Fix indent for sub-items in `.to_markdown()`",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_item_terms_markdown_indent"
+  },
+  {
+   "sha": "10a6f65e6969789a23f358fdba97ca0edf6311d1",
+   "date": "2023-06-11",
+   "subject": "\ud83d\udc1b Fix subclass of section not kept",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": "tests/property/test_annotate_property.py::test_update_annotation_preserves_container_and_section_types"
+  },
+  {
+   "sha": "328e18b3a3f6ad2a1a7c9ecbd3a41774d35f6571",
+   "date": "2023-05-26",
+   "subject": "\ud83d\udc1b Fix terms of SectionIterms object not being updated recursively",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_term_merge_preserves_base_nested_info"
+  },
+  {
+   "sha": "b68f69b23fc47ff0d0858cf77d33fc2a238fdaf2",
+   "date": "2023-04-10",
+   "subject": "\ud83d\udc1b Fix a bug for unregistered sections when update annotation",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": "tests/property/test_annotate_property.py::test_update_annotation_unregistered_sections"
+  },
+  {
+   "sha": "898eb4b6fd22245151272562e6edf39348704331",
+   "date": "2023-03-08",
+   "subject": "\ud83d\udc1b Fix bare item (without help) not being consumed",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": "tests/property/test_annotate_property.py::test_bare_item_without_help_consumed"
+  },
+  {
+   "sha": "8fdd725bb14246fe923889481e20a55842748430",
+   "date": "2023-03-08",
+   "subject": "\ud83d\udea8 Fix linting issue",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": null,
+   "reason": "linting/formatting only - no runtime change"
+  },
+  {
+   "sha": "63a8ff7fab2303da788920bd8842919592480317",
+   "date": "2023-03-03",
+   "subject": "\ud83d\ude91 Fix multiline short in summary",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_summary_multiline_short"
+  },
+  {
+   "sha": "981c089c24392861486a07fcad6185f85212f546",
+   "date": "2023-02-27",
+   "subject": "\u270f\ufe0f Fix typo in SECTION_TYPES",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_items_section_registered"
+  },
+  {
+   "sha": "4f7549f802a7b357a0dba8ec6f5b1e7bd527d5ed",
+   "date": "2023-02-27",
+   "subject": "\ud83d\udc1b Fix when help is None",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_item_without_help_parses_with_empty_help"
+  },
+  {
+   "sha": "9ae269e92e469a46c761d7718d82f21277860894",
+   "date": "2023-02-22",
+   "subject": "\ud83d\udc1b Fix when output is None",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_output_falsy_returns_empty"
+  },
+  {
+   "sha": "05a638a7e9db40c5c9ee5e7a4cc2bb68063b7bd4",
+   "date": "2023-02-22",
+   "subject": "\ud83d\udc1b Fix when envs is None",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_envs_none_equivalent_to_empty"
+  },
+  {
+   "sha": "9e95eeb6743624959d11977683744da0408d66ce",
+   "date": "2023-02-21",
+   "subject": "\ud83d\udc1b Fix parsing for one-liner docstring",
+   "module": "pipen_annotate/annotate.py",
+   "kind": "code",
+   "test": "tests/property/test_annotate_property.py::test_single_line_docstring_summary"
+  },
+  {
+   "sha": "58fdd77ba171422aeebc1b5c7d5de38000b895c4",
+   "date": "2023-02-21",
+   "subject": "\ud83d\udcdd Fix README.md",
+   "module": "-",
+   "kind": "noncode",
+   "test": null,
+   "reason": "docs only"
+  },
+  {
+   "sha": "167f1018439002a5458e1a8188f439f1da7677de",
+   "date": "2023-02-21",
+   "subject": "\ud83d\udc1b Fix actions for input arguments",
+   "module": "pipen_annotate/sections.py",
+   "kind": "code",
+   "test": "tests/property/test_sections_property.py::test_input_actions_depend_on_type"
+  }
+ ]
+}
