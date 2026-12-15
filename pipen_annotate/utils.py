@@ -6,13 +6,20 @@ from typing import List
 # One indent level for docstring formatting
 FORMAT_INDENT = "    "
 
+_IS_SECTION_SPACE_RE = re.compile(r"(?!^) ")
+_VAR_TEMPLATE_RE = re.compile(r"\{\{.*?\}\}")
+_COMMENT_TEMPLATE_RE = re.compile(r"\{#.*?#\}")
+_BLOCK_TEMPLATE_RE = re.compile(r"\{%.*?%\}")
+
 
 def is_section(s: str) -> bool:
-    return re.sub(r"(?!^) ", "", s).isidentifier()
+    return _IS_SECTION_SPACE_RE.sub("", s).isidentifier()
 
 
 def dedent(lines: List[str]) -> List[str]:
     """Dedent a list of lines."""
+    if not lines:
+        return []
     return textwrap.dedent("\n".join(lines)).splitlines()
 
 
@@ -43,12 +50,7 @@ def indent(text: str, indentation: str) -> str:
 def end_of_sentence(line: str) -> bool:
     """Check if a line ends with a sentence.
     """
-    return (
-        line.endswith(".")
-        or line.endswith("?")
-        or line.endswith("!")
-        or line.endswith(":")
-    )
+    return line.endswith((".", "?", "!", ":"))
 
 
 def cleanup_empty_lines(lines: List[str]) -> List[str]:
@@ -68,15 +70,20 @@ def cleanup_empty_lines(lines: List[str]) -> List[str]:
 
 def strip_template_syntax(s: str) -> str:
     """Strip all paired '{{'/'}}', '{#'/'#'}', '{%'/'%}' and the content in between."""
-    s = re.sub(r"\{\{.*?\}\}", "", s)
-    s = re.sub(r"\{#.*?#\}", "", s)
-    s = re.sub(r"\{%.*?%\}", "", s)
+    if "{" not in s:
+        return s.strip()
+    s = _VAR_TEMPLATE_RE.sub("", s)
+    s = _COMMENT_TEMPLATE_RE.sub("", s)
+    s = _BLOCK_TEMPLATE_RE.sub("", s)
     return s.strip()
 
 
 def replace_template_blocks(s: str) -> tuple[str, dict[str, str]]:
     """Replace all paired '{{'/'}}', '{#'/'#'}', '{%'/'%}' with placeholders
     and return the mapping."""
+    if "{" not in s:
+        return s.strip(), {}
+
     mapping = {}
     idx = 0
 
@@ -87,7 +94,7 @@ def replace_template_blocks(s: str) -> tuple[str, dict[str, str]]:
         idx += 1
         return placeholder
 
-    s = re.sub(r"\{\{.*?\}\}", replacer, s)
-    s = re.sub(r"\{#.*?#\}", replacer, s)
-    s = re.sub(r"\{%.*?%\}", replacer, s)
+    s = _VAR_TEMPLATE_RE.sub(replacer, s)
+    s = _COMMENT_TEMPLATE_RE.sub(replacer, s)
+    s = _BLOCK_TEMPLATE_RE.sub(replacer, s)
     return s.strip(), mapping

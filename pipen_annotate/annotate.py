@@ -5,9 +5,6 @@ from abc import ABC
 from typing import Any, Callable, Mapping, Type, MutableMapping
 
 from diot import OrderedDiot
-from liquid import Liquid
-from pipen import Proc, ProcGroup
-from pipen.utils import mark, get_marked
 
 from .utils import indent as indent_text, FORMAT_INDENT, is_section
 from .sections import (
@@ -49,6 +46,8 @@ def _annotate_uninherited(cls: type) -> OrderedDiot:
     Returns:
         The annotated dict.
     """
+    from pipen import Proc, ProcGroup
+
     annotated = OrderedDiot(diot_nest=False)
     docstring = cls.__doc__
 
@@ -138,6 +137,9 @@ def annotate(cls: Type[Any]) -> OrderedDiot:
     Returns:
         The annotated dict.
     """
+    from pipen import Proc, ProcGroup
+    from pipen.utils import mark, get_marked
+
     annotated = get_marked(cls, "annotate_annotated")
     inherit = get_marked(cls, "annotate_inherit", True)
     is_proc_or_pg = issubclass(cls, Proc) or issubclass(cls, ProcGroup)
@@ -240,6 +242,8 @@ def _format_doc(
             vars=vars,
         )
 
+    from pipen import Proc, ProcGroup
+
     if base is None:
         base = [  # type: ignore[assignment]
             mro
@@ -266,6 +270,8 @@ def _format_doc(
         # If the class has no docstring, inherit from base class
         cls.__doc__ = indent_text(base.__doc__, indent)
         return cls
+
+    from liquid import Liquid
 
     base_annotated = annotate(base)
     vars = vars or {}

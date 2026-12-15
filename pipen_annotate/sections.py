@@ -7,8 +7,6 @@ import warnings
 from copy import deepcopy
 
 from diot import Diot, OrderedDiot
-from pipen.defaults import ProcInputType
-from pipen.exceptions import ProcOutputTypeError
 
 from .utils import (
     FORMAT_INDENT,
@@ -279,20 +277,23 @@ def _parse_terms(
         if matched:
             if item:
                 # See if we have sub-terms
-                item.terms = _parse_terms(sublines, "- ", level + 1)
-                sublines.clear()
+                if sublines:
+                    item.terms = _parse_terms(sublines, "- ", level + 1)
+                    sublines.clear()
 
             # Create a new item
-            name = matched.group("name")
+            item_name = matched.group("name")
             attrs = matched.group("attrs")
             help = matched.group("help")
-            terms[name] = ItemTerm(  # type: ignore[assignment]
-                name=name,
+            item = ItemTerm(
+                name=item_name,
                 attrs=ItemAttrs(),
                 terms=ItemTerms(),
                 help="",
             )
-            terms[name]._set_meta("prefix", prefix)  # type: ignore[assignment]
+            terms[item_name] = item  # type: ignore[assignment]
+            item._set_meta("prefix", prefix)  # type: ignore[assignment]
+            item_attrs = item.attrs
 
             if attrs:
                 for attr in attrs.split(";"):
@@ -306,22 +307,18 @@ def _parse_terms(
                         )
                     attr_name = attr_matched.group("name")
                     attr_value = attr_matched.group("value")
-                    terms[name].attrs._get_meta(  # type: ignore[assignment]
-                        "origin"
-                    ).append(attr_name)
-                    terms[name].attrs[attr_name] = (  # type: ignore[assignment]
+                    item_attrs._get_meta("origin").append(attr_name)
+                    item_attrs[attr_name] = (  # type: ignore[assignment]
                         True if attr_value is None else attr_value
                     )
 
             if help is not None:
-                terms[name].help = help.strip()  # type: ignore[assignment]
-                terms[name]._get_meta("raw_help").append(  # type: ignore[assignment]
-                    terms[name].help  # type: ignore[assignment]
-                )
-                if terms[name].help == "|":  # type: ignore[assignment]
+                item_help = help.strip()
+                item.help = item_help  # type: ignore[assignment]
+                item._get_meta("raw_help").append(item_help)  # type: ignore[arg-type]
+                if item_help == "|":
                     help_continuing = True
 
-            item = terms[name]  # type: ignore[assignment]
             just_matched = True
         elif item is None:
             raise MalFormattedAnnotationError(
@@ -354,13 +351,16 @@ def _parse_terms(
 
     if item:
         # See if we have sub-terms
-        item.terms = _parse_terms(sublines, prefix="- ", level=level + 1)
+        if sublines:
+            item.terms = _parse_terms(sublines, prefix="- ", level=level + 1)
 
     return terms  # type: ignore[assignment]
 
 
 def _parse_one_output(out: str) -> List[str] | None:
     """Parse one output item, such as `out:file:<outfile>`"""
+    from pipen.defaults import ProcInputType
+
     parts = out.split(":")
     if not parts[0].isidentifier():
         return None
@@ -380,29 +380,33 @@ def _update_attrs_with_cls(
         whole_key = f"{prev_key}.{key}" if prev_key else key
 
         if key not in parsed:
-            parsed[key] = ItemTerm(
+            item = ItemTerm(
                 name=key,
                 attrs=ItemAttrs(),
                 terms=ItemTerms(),
                 help="",
             )
+            parsed[key] = item
+        else:
+            item = parsed[key]
 
+        item_attrs = item.attrs
         if (
-            parsed[key].attrs.get("ns", False)
-            or parsed[key].attrs.get("namespace", False)
-            or parsed[key].attrs.get("action", "") in ("ns", "namespace")
-            or (isinstance(value, dict) and parsed[key].terms)
+            item_attrs.get("ns", False)
+            or item_attrs.get("namespace", False)
+            or item_attrs.get("action", "") in ("ns", "namespace")
+            or (isinstance(value, dict) and item.terms)
         ):
-            parsed[key].attrs.setdefault("ns", True)
+            item_attrs.setdefault("ns", True)
             _update_attrs_with_cls(
-                parsed[key].terms,
+                item.terms,
                 value,
                 prev_key=whole_key,
             )
             # continue
 
-        if "default" not in parsed[key].attrs:
-            parsed[key].attrs["default"] = value
+        if "default" not in item_attrs:
+            item_attrs["default"] = value
 
 
 def _update_terms(base: Mapping, other: Mapping) -> Mapping:
@@ -517,6 +521,8 @@ class SectionItems(Mixin, Section):
 class SectionInput(SectionItems):
 
     def parse(self) -> Diot:
+        from pipen.defaults import ProcInputType
+
         parsed = super().parse()
         input_keys = self._cls.input
 
@@ -561,6 +567,8 @@ class SectionInput(SectionItems):
 class SectionOutput(SectionItems):
 
     def parse(self) -> Diot:
+        from pipen.exceptions import ProcOutputTypeError
+
         output = self._cls.output
         if not output:
             out = ItemTerms()
