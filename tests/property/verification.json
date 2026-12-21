@@ -1,0 +1,133 @@
+{
+ "repo": "pipen-annotate",
+ "suite": {
+  "rc": 0,
+  "wall_s": 1.55,
+  "tail": "...............                                                          [100%]\n============================= slowest 5 durations ==============================\n0.16s call     tests/property/test_sections_property.py::test_item_terms_markdown_indent\n0.14s call     tests/property/test_sections_property.py::test_envs_none_equivalent_to_empty\n0.12s call     tests/property/test_annotate_property.py::test_bare_item_without_help_consumed\n0.12s call     tests/property/test_annotate_property.py::test_update_annotation_unregistered_sections\n0.11s call     tests/property/test_annotate_property.py::test_update_annotation_preserves_container_and_section_types\n15 passed in 1.38s",
+  "stderr": ""
+ },
+ "collect_missing": [],
+ "prefix_results": [
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_output_template_blocks_all_restored",
+   "pre_fix_commit": "e84e1cee81ba9e8f2f7f3398d652fca0d0a78f4d",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 2.3,
+   "tail": "E       case=('out0:var:{{a}}{{a}}P',\nE        [{'name': 'out0',\nE          'type': 'var',\nE          'suffix': '{{a}}{{a}}P',\nE          'entry': 'out0:var:{{a}}{{a}}P'}]),  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_sections_property.py::test_output_template_blocks_all_restored\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 2.10s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_empty_string_default_markdown",
+   "pre_fix_commit": "87241c067b30fdce4efe7eca8a891a8e5ce1b9bc",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 0.9,
+   "tail": "    assert '*Default: `\"\"`*.' in _markdown_for_default(\"\")\nE   assert '*Default: `\"\"`*.' in '- `x`: *Default: ``*. <br />\\n    help'\nE    +  where '- `x`: *Default: ``*. <br />\\n    help' = _markdown_for_default('')\nE   Falsifying example: test_empty_string_default_markdown(\nE       value='',  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_sections_property.py::test_empty_string_default_markdown\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 0.70s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_text_parsed_to_markdown_accepts_show_hidden",
+   "pre_fix_commit": "01f5aa51eddee128087cbbdbbdadf61d895f9bb3",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 1.4,
+   "tail": "y:145: in test_text_parsed_to_markdown_accepts_show_hidden\n    assert parsed.to_markdown(show_hidden=True) == base\nE   TypeError: to_markdown() got an unexpected keyword argument 'show_hidden'\nE   Falsifying example: test_text_parsed_to_markdown_accepts_show_hidden(\nE       lines=[],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_sections_property.py::test_text_parsed_to_markdown_accepts_show_hidden\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 1.21s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_item_terms_markdown_indent",
+   "pre_fix_commit": "5304cf320a0bd25b5ba699ebda01e4cce8beb5e7",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 5.6,
+   "tail": "E     ? ++++\nE   Falsifying example: test_item_terms_markdown_indent(\nE       tree=[('a0',\nE         '?',\nE         [('a0', '?', [('a0', '?', [])])])],  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_sections_property.py::test_item_terms_markdown_indent\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 5.35s"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_update_annotation_preserves_container_and_section_types",
+   "pre_fix_commit": "67609fb91b65934861c16f0fcd4b229c42aa2153",
+   "outcome": "failed_pre_fix",
+   "rc": 1,
+   "wall_s": 15.0,
+   "tail": "cialOrderedDiot([], diot_nest=))\nE   Falsifying example: test_update_annotation_preserves_container_and_section_types(\nE       # The test always failed when commented parts were varied together.\nE       base_dict={},  # or any other generated value\nE       other_dict={},  # or any other generated value\nE   )\n=========================== short test summary info ============================\nFAILED tests/property/test_annotate_property.py::test_update_annotation_preserves_container_and_section_types\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 failed in 14.59s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_term_merge_preserves_base_nested_info",
+   "pre_fix_commit": "aa352618c38d5e4277932688a199d9d68dcca5ef",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 3.4,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-aa352618c3/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_update_annotation_unregistered_sections",
+   "pre_fix_commit": "111183afee9bc27c77ac8009ab98b4f5908604e5",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_annotate_property.py:11: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerm' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-111183afee/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_annotate_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_bare_item_without_help_consumed",
+   "pre_fix_commit": "44b0dade7c31d82a82a7c832d35e84fa6d95022c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_annotate_property.py:11: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerm' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-44b0dade7c/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_annotate_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.17s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_input_actions_depend_on_type",
+   "pre_fix_commit": "88bb2a8ded5cd5c5c563565591b83e3f38de9451",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-88bb2a8ded/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_summary_multiline_short",
+   "pre_fix_commit": "ee71aad9e584451a1b7c5f01903f7ac90de8b39c",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-ee71aad9e5/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.18s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_items_section_registered",
+   "pre_fix_commit": "2619ed3c4fe14cb634546d9e8c5bd9200dab91e5",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.4,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-2619ed3c4f/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.19s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_item_without_help_parses_with_empty_help",
+   "pre_fix_commit": "af77650eb25a916c129aa6952fdcb741dfd735a4",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-af77650eb2/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_output_falsy_returns_empty",
+   "pre_fix_commit": "91bf74b06df0c24aff984a0ce0a22544a51e247d",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-91bf74b06d/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_sections_property.py::test_envs_none_equivalent_to_empty",
+   "pre_fix_commit": "f45d92520f592811ef40a9e5ad8b34751a9a4bfc",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "rt_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_sections_property.py:6: in <module>\n    from pipen_annotate.sections import (\nE   ImportError: cannot import name 'ItemTerms' from 'pipen_annotate.sections' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-f45d92520f/pipen_annotate/sections.py)\n=========================== short test summary info ============================\nERROR tests/property/test_sections_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.16s"
+  },
+  {
+   "nodeid": "tests/property/test_annotate_property.py::test_single_line_docstring_summary",
+   "pre_fix_commit": "b2928bac5d8d8816e47de71d675fd5ab9a3b8eb6",
+   "outcome": "error_pre_fix",
+   "rc": 4,
+   "wall_s": 0.3,
+   "tail": "\n    return _bootstrap._gcd_import(name[level:], package, level)\n../../wt/pipen-annotate/tests/property/test_annotate_property.py:6: in <module>\n    from pipen_annotate.annotate import (\nE   ImportError: cannot import name '_update_annotation' from 'pipen_annotate.annotate' (/home/pwwang/github/.opt-run/property/prefix/pipen-annotate-b2928bac5d/pipen_annotate/annotate.py)\n=========================== short test summary info ============================\nERROR tests/property/test_annotate_property.py\n!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!\n1 error in 0.15s"
+  }
+ ],
+ "errors": []
+}
